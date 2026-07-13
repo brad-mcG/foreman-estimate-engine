@@ -1,0 +1,271 @@
+{
+  "_note": "Synthetic sample pricing for demonstration only - NOT real market data. Numbers are illustrative and rounded. Labor rates assume ~30% burden. Swap in a licensed cost dataset for production use.",
+  "materials": [
+    {
+      "category": "Lumber",
+      "item": "Pressure-treated lumber 2x8",
+      "unit": "board",
+      "price": 22,
+      "volatility": "high",
+      "notes": "sample"
+    },
+    {
+      "category": "Lumber",
+      "item": "Framing lumber 2x4 stud",
+      "unit": "each",
+      "price": 4,
+      "volatility": "high",
+      "notes": "sample"
+    },
+    {
+      "category": "Concrete",
+      "item": "Concrete ready-mix",
+      "unit": "cubic yard",
+      "price": 180,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Hardware & Fasteners",
+      "item": "Deck screws and fasteners",
+      "unit": "box",
+      "price": 45,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Drywall",
+      "item": "Drywall 1/2 in 4x8 sheet",
+      "unit": "sheet",
+      "price": 16,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Roofing",
+      "item": "Architectural shingles",
+      "unit": "square",
+      "price": 160,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Roofing",
+      "item": "Roofing underlayment and flashing",
+      "unit": "square",
+      "price": 38,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Flooring",
+      "item": "Prefinished hardwood flooring",
+      "unit": "sq ft",
+      "price": 9,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Flooring",
+      "item": "Luxury vinyl plank flooring",
+      "unit": "sq ft",
+      "price": 7,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Paint",
+      "item": "Interior latex paint",
+      "unit": "gallon",
+      "price": 42,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Electrical",
+      "item": "GFCI outlet",
+      "unit": "each",
+      "price": 28,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Electrical",
+      "item": "20A breaker",
+      "unit": "each",
+      "price": 64,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Plumbing",
+      "item": "PEX water line",
+      "unit": "linear ft",
+      "price": 3,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Plumbing",
+      "item": "Gas water heater",
+      "unit": "each",
+      "price": 760,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Insulation",
+      "item": "Fiberglass batt insulation",
+      "unit": "sq ft",
+      "price": 1.25,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Windows & Doors",
+      "item": "Prehung interior door",
+      "unit": "each",
+      "price": 289,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Windows & Doors",
+      "item": "Entry door",
+      "unit": "each",
+      "price": 489,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Cabinets & Countertops",
+      "item": "Stock kitchen cabinet",
+      "unit": "each",
+      "price": 273,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Cabinets & Countertops",
+      "item": "Quartz countertop",
+      "unit": "sq ft",
+      "price": 101,
+      "volatility": "medium",
+      "notes": "sample"
+    },
+    {
+      "category": "Siding",
+      "item": "Vinyl siding",
+      "unit": "sq ft",
+      "price": 3,
+      "volatility": "low",
+      "notes": "sample"
+    },
+    {
+      "category": "Siding",
+      "item": "Fiber cement siding",
+      "unit": "sq ft",
+      "price": 4.8,
+      "volatility": "low",
+      "notes": "sample"
+    }
+  ],
+  "labor": [
+    {
+      "trade": "General Laborer",
+      "hourly_rate": 33.6,
+      "unit": "hour",
+      "notes": "sample; includes ~30% burden"
+    },
+    {
+      "trade": "Carpenter",
+      "hourly_rate": 58,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Framing Carpenter",
+      "hourly_rate": 60,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Finish Carpenter",
+      "hourly_rate": 65,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Electrician",
+      "hourly_rate": 95,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Plumber",
+      "hourly_rate": 92,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Roofer",
+      "hourly_rate": 72,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Painter",
+      "hourly_rate": 55,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Drywall Installer/Finisher",
+      "hourly_rate": 60,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Tile Setter",
+      "hourly_rate": 75,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Flooring Installer",
+      "hourly_rate": 68,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Concrete Worker",
+      "hourly_rate": 62,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "HVAC Technician",
+      "hourly_rate": 88,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Landscaper",
+      "hourly_rate": 48,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "Mason",
+      "hourly_rate": 70,
+      "unit": "hour",
+      "notes": "sample"
+    },
+    {
+      "trade": "General Contractor",
+      "hourly_rate": 110,
+      "unit": "hour",
+      "notes": "sample"
+    }
+  ]
+}

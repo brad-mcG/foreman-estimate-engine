@@ -1,0 +1,88 @@
+{
+  "_note": "Synthetic sample equipment rental rates for demonstration only.",
+  "equipment": [
+    {
+      "item": "Dumpster (30 yd)",
+      "flatRate": 600,
+      "keywords": [
+        "dumpster",
+        "debris",
+        "haul",
+        "waste",
+        "container"
+      ]
+    },
+    {
+      "item": "Skid steer",
+      "dailyRate": 350,
+      "keywords": [
+        "skid",
+        "steer",
+        "bobcat",
+        "loader"
+      ]
+    },
+    {
+      "item": "Mini excavator",
+      "dailyRate": 400,
+      "keywords": [
+        "excavator",
+        "dig",
+        "trench",
+        "mini"
+      ]
+    },
+    {
+      "item": "Scissor lift",
+      "dailyRate": 250,
+      "keywords": [
+        "scissor",
+        "lift",
+        "aerial"
+      ]
+    },
+    {
+      "item": "Boom lift",
+      "weeklyRate": 1400,
+      "keywords": [
+        "boom",
+        "reach",
+        "manlift"
+      ]
+    },
+    {
+      "item": "Concrete mixer",
+      "dailyRate": 120,
+      "keywords": [
+        "mixer",
+        "concrete"
+      ]
+    },
+    {
+      "item": "Crane",
+      "perTrip": 1200,
+      "keywords": [
+        "crane",
+        "truss",
+        "hoist"
+      ]
+    },
+    {
+      "item": "Generator",
+      "dailyRate": 90,
+      "keywords": [
+        "generator",
+        "power"
+      ]
+    },
+    {
+      "item": "Plate compactor",
+      "dailyRate": 110,
+      "keywords": [
+        "compactor",
+        "plate",
+        "tamper"
+      ]
+    }
+  ]
+}
