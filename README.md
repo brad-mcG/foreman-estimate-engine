@@ -4,7 +4,7 @@ Turn a plain-English construction job into a priced estimate — **without letti
 
 An LLM reads the job and produces a *scope* (quantities, crew sizes, durations — **no dollar amounts**). A deterministic TypeScript engine prices that scope from a cost catalog, applies regional multipliers and waste factors, and reports how confident each line-item match was. Same scope + same ZIP always yields the same price.
 
-> Extracted and generalized from my own project, **Foreman** ([kerrn.ai](https://kerrn.ai)). The pricing data in this repo is **synthetic sample data**, not a real cost dataset.
+> Extracted and generalized from my own project, **Foreman**. The pricing data in this repo is **synthetic sample data**, not a real cost dataset.
 
 ## Why it's built this way
 
