@@ -28,8 +28,7 @@
       "keywords": [
         "excavator",
         "dig",
-        "trench",
-        "mini"
+        "trench"
       ]
     },
     {
@@ -46,6 +45,7 @@
       "weeklyRate": 1400,
       "keywords": [
         "boom",
+        "lift",
         "reach",
         "manlift"
       ]
@@ -71,8 +71,7 @@
       "item": "Generator",
       "dailyRate": 90,
       "keywords": [
-        "generator",
-        "power"
+        "generator"
       ]
     },
     {

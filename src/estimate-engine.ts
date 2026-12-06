@@ -179,23 +179,39 @@ interface ScoredMatch<T> {
 // Helpers
 // ---------------------------------------------------------------------------
 
+const FILLER_WORDS = new Set(['and', 'the', 'for', 'with']);
+
+/** The words of a name: lower-cased, three letters or more, filler words dropped. */
+function wordsOf(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3 && !FILLER_WORDS.has(w));
+}
+
 /**
- * Compute a simple word-overlap fuzzy score between 0 and 1.
- * Words shorter than 3 chars are ignored.
+ * Two words match when they are equal, or when one begins with the other and the
+ * shorter is either at least four letters long ("shingle" and "shingles", "tech"
+ * and "technician") or a size with a digit in it ("2x4" and "2x4s", "2x8" and
+ * "2x8x12"). A word that only sits inside another does not count. It used to,
+ * and "Sand" then matched "Deck screws and fasteners" with full confidence
+ * because "and" is inside "sand".
+ */
+function sameWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return (short.length >= 4 || /\d/.test(short)) && long.startsWith(short);
+}
+
+/**
+ * Word-overlap score between 0 and 1: the share of the query's words that are
+ * found among the target's words.
  */
 function fuzzyScore(query: string, target: string): number {
-  const qWords = query.toLowerCase().split(/[\s,\/\-\+]+/).filter((w) => w.length >= 3);
-  const tWords = target.toLowerCase().split(/[\s,\/\-\+]+/).filter((w) => w.length >= 3);
+  const qWords = wordsOf(query);
+  const tWords = wordsOf(target);
   if (qWords.length === 0) return 0;
-  let matches = 0;
-  for (const qw of qWords) {
-    for (const tw of tWords) {
-      if (tw.includes(qw) || qw.includes(tw)) {
-        matches++;
-        break;
-      }
-    }
-  }
+  const matches = qWords.filter((qw) => tWords.some((tw) => sameWord(qw, tw))).length;
   return matches / qWords.length;
 }
 
@@ -252,12 +268,13 @@ function findBestLabor(tradeName: string): ScoredMatch<BaselineLabor> {
 
 function findBestEquipment(itemDescription: string): ScoredMatch<EquipmentRate> {
   const rates = equipmentRates.equipment as EquipmentRate[];
-  const desc = itemDescription.toLowerCase();
-  // Score each rate by keyword overlap
+  const descWords = wordsOf(itemDescription);
+  // Score each rate by how many of its keywords appear as whole words. A keyword
+  // inside a longer word does not count ("dig" is inside "digital").
   let best: EquipmentRate | null = null;
   let bestHits = 0;
   for (const rate of rates) {
-    const hits = rate.keywords.filter((kw) => desc.includes(kw)).length;
+    const hits = rate.keywords.filter((kw) => descWords.some((w) => sameWord(w, kw))).length;
     if (hits > bestHits) {
       bestHits = hits;
       best = rate;
@@ -345,6 +362,80 @@ function isSkilledTrade(trade: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// Checking a scope that came from outside
+// ---------------------------------------------------------------------------
+
+/**
+ * What is wrong with a scope, as a list of readable problems. Empty when the
+ * scope is safe to price: it has at least one line, it is not marked not ready,
+ * every line has a name, and the numbers are usable.
+ *
+ * Run this on any scope that came from outside the program (a model's reply, a
+ * request body) before pricing it. `calculateEstimate` does not check its input:
+ * on its own it prices a negative quantity as a negative line, counts a zero or
+ * unreadable quantity as 1, and throws on a line with no name.
+ */
+export function scopeProblems(scope: unknown): string[] {
+  const isRecord = (v: unknown): v is Record<string, unknown> =>
+    v !== null && typeof v === 'object' && !Array.isArray(v);
+  const aName = (v: unknown) => typeof v === 'string' && v.trim() !== '';
+  const aNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  const positive = (v: unknown) => aNumber(v) && v > 0;
+  const zeroOrMore = (v: unknown) => aNumber(v) && v >= 0;
+
+  if (!isRecord(scope)) return ['the scope is not an object'];
+  const problems: string[] = [];
+  if (scope.ready === false) problems.push('the scope is marked not ready');
+
+  // rules: field -> [check, what it must be]. A field named in `optional` may be
+  // left out or sent as null. Returns how many rows the list has.
+  const check = (
+    list: string,
+    rules: Record<string, [(v: unknown) => boolean, string]>,
+    optional: string[] = [],
+  ): number => {
+    const rows = scope[list];
+    if (rows === undefined || rows === null) return 0;
+    if (!Array.isArray(rows)) {
+      problems.push(`${list} must be a list`);
+      return 0;
+    }
+    rows.forEach((row, i) => {
+      if (!isRecord(row)) {
+        problems.push(`${list}[${i}] must be an object`);
+        return;
+      }
+      for (const [field, [ok, want]] of Object.entries(rules)) {
+        if ((row[field] === undefined || row[field] === null) && optional.includes(field)) continue;
+        if (!ok(row[field])) {
+          problems.push(`${list}[${i}].${field} must be ${want}, got ${JSON.stringify(row[field])}`);
+        }
+      }
+    });
+    return rows.length;
+  };
+
+  const lines =
+    check('materials', { item: [aName, 'a name'], quantity: [positive, 'a positive number'] }) +
+    check('labor', {
+      trade: [aName, 'a name'],
+      crewSize: [positive, 'a positive number'],
+      days: [positive, 'a positive number'],
+    }) +
+    // Equipment is counted in days or in trips, so either may be missing or zero.
+    check(
+      'equipment',
+      { item: [aName, 'a name'], days: [zeroOrMore, 'zero or more'], trips: [zeroOrMore, 'zero or more'] },
+      ['days', 'trips'],
+    );
+  check('subcontractors', { trade: [aName, 'a name'] });
+
+  // An empty scope would "price" to $0 with a perfect match rate.
+  if (lines === 0) problems.push('the scope has no material, labor or equipment lines');
+  return problems;
+}
+
+// ---------------------------------------------------------------------------
 // Main export
 // ---------------------------------------------------------------------------
 
@@ -360,8 +451,12 @@ export function calculateEstimate(
   // --- Materials ---
   const materialLines: EstimateLineItem[] = (scope.materials || []).map((m) => {
     const { match: baseline, score } = findBestMaterial(m.item);
+    // No catalog match: a flat $50 a unit. It is a placeholder, it IS included in
+    // the total, and the line is tagged fallback_generic with a "verify" note.
     const baseUnitPrice = baseline ? baseline.price : 50;
     const unitPrice = baseUnitPrice * matMult;
+    // Waste is added here and only here. The prompt asks the model for net
+    // quantities, so the scope must not already contain it.
     const wastePercent = getWastePercent(baseline);
     const qty = Number(m.quantity) || 1;
     const total = Math.round(qty * unitPrice * (1 + wastePercent / 100));
